@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { webhook, messagingApi, ClientConfig } from '@line/bot-sdk';
 
@@ -47,7 +47,7 @@ export class CallbackService {
       }
     }
 
-    // 万が一当選しなかった場合、第三賞を返す
+    // 万が一当選しなかった場合、3等賞を返す
     return this.couponIds['third-prise'];
   }
 
@@ -94,7 +94,7 @@ export class CallbackService {
       try {
         await this.textEventHandler(event);
       } catch (error) {
-        console.error('Error handling event:', error);
+        Logger.error('Error handling event:', error);
       }
     });
     return 'OK!';
